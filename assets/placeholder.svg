@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Dhenora product">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#F9F8F4"/>
+      <stop offset="100%" stop-color="#EDE8DC"/>
+    </radialGradient>
+    <linearGradient id="jar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C5A059"/>
+      <stop offset="100%" stop-color="#8C6A2F"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="290" r="190" fill="none" stroke="#C5A059" stroke-opacity="0.35" stroke-width="2"/>
+  <g transform="translate(300 300)">
+    <rect x="-70" y="-110" width="140" height="40" rx="6" fill="#0A221C"/>
+    <rect x="-82" y="-78" width="164" height="176" rx="26" fill="url(#jar)"/>
+    <rect x="-66" y="-58" width="132" height="136" rx="18" fill="#F9F8F4" fill-opacity="0.92"/>
+    <text x="0" y="-8" text-anchor="middle" font-family="Georgia, serif" font-size="30" letter-spacing="4" fill="#0A221C">DHENORA</text>
+    <text x="0" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" letter-spacing="3" fill="#6B6B6B">A2 BILONA GHEE</text>
+    <path d="M-18 48 q18 -18 36 0" fill="none" stroke="#C5A059" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <text x="300" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="6" fill="#8C8C8C">PURE • TRADITIONAL • LAB TESTED</text>
+</svg>
