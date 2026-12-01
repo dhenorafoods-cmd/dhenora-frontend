@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhenora Foods | Farm Fresh & Organic</title>
+  <meta name="description" content="Shop the finest organic foods sourced directly from local farmers. Fresh delivery to your doorstep.">
+  <meta name="theme-color" content="#0B1310">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+  
+  <!-- Storefront CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- ========================================== -->
+  <!-- HEADER / NAVIGATION -->
+  <!-- ========================================== -->
+  <header>
+    <div class="logo">Dhenora Foods</div>
+    <nav class="nav-links">
+      <a href="/">Shop</a>
+      <a href="#about">About Us</a>
+      <a href="/admin.html" style="font-size: 0.8rem; color: var(--text-muted);">Admin Login</a>
+      
+      <!-- Cart Icon -->
+      <div class="cart-icon" style="cursor: pointer;" onclick="document.getElementById('cart-section').scrollIntoView({behavior: 'smooth'})">
+        🛒 Cart <span id="cart-count">0</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- HERO SECTION -->
+  <!-- ========================================== -->
+  <section class="hero">
+    <h1>Farm Fresh, Delivered.</h1>
+    <p>Experience the finest organic foods sourced directly from local farmers. No chemicals, just nature.</p>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- PRODUCT GRID (Populated by storefront.js) -->
+  <!-- ========================================== -->
+  <main class="container">
+    <h2 class="section-title">Our Products</h2>
+    
+    <div id="product-grid">
+      <!-- JavaScript injects product cards here -->
+      <p class="loading">Loading fresh products...</p>
+    </div>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- CART & CHECKOUT SECTION -->
+  <!-- ========================================== -->
+  <section id="cart-section" class="container" style="padding-top: 0;">
+    <div class="card" style="background-color: var(--bg-card); padding: 2rem; border-radius: var(--radius); text-align: center;">
+      <h2>Ready to Checkout?</h2>
+      <p style="margin-bottom: 1.5rem;">Secure payments powered by <strong>Cashfree</strong>. Fast shipping via <strong>Shadowfax</strong>.</p>
+      
+      <!-- This button triggers the checkout function in storefront.js -->
+      <button id="checkout-btn" class="btn btn-primary" style="max-width: 300px;" onclick="window.checkout()">
+        Proceed to Payment
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- CASHFREE SUCCESS CALLBACK (Hidden by default) -->
+  <!-- ========================================== -->
+  <!-- Cashfree redirects back to your site with ?order_id=... -->
+  <!-- storefront.js detects this URL param and reveals this section -->
+  <section class="container" id="success-section" style="display: none;">
+    <div class="success-container">
+      <h2>🎉 Order Placed!</h2>
+      <p id="success-message">Verifying payment...</p>
+      <a href="/" class="btn btn-primary" style="margin-top: 1.5rem; display: inline-block;">Return to Shop</a>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- FOOTER -->
+  <!-- ========================================== -->
+  <footer style="text-align: center; padding: 2rem; border-top: 1px solid var(--border); margin-top: 4rem; color: var(--text-muted);">
+    <p>&copy; 2026 Dhenora Foods. All rights reserved.</p>
+    <p style="font-size: 0.8rem; margin-top: 0.5rem;">Secure Payments by Cashfree | Delivery by Shadowfax</p>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- SCRIPTS (Order matters! Load modules at bottom) -->
+  <!-- ========================================== -->
+  <script type="module" src="/js/supabase-client.js"></script>
+  <script type="module" src="/js/api.js"></script>
+  <script type="module" src="/js/utils.js"></script>
+  
+  <!-- Storefront Logic (Fetches products, handles Cashfree redirects) -->
+  <script type="module" src="/js/storefront.js"></script>
+
+</body>
+</html>

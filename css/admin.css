@@ -1,0 +1,236 @@
+/* ==========================================
+   DHENORA ADMIN DASHBOARD STYLES
+   Theme: Dark Green (Matches theme-color #0B1310)
+   ========================================== */
+
+:root {
+    --bg-main: #0B1310;       /* Dark green/black background */
+    --bg-card: #151F1A;       /* Slightly lighter for cards */
+    --bg-input: #1E2B24;      /* Input background */
+    --text-main: #E2E8F0;     /* Off-white text */
+    --text-muted: #94A3B8;    /* Gray text */
+    --primary: #10B981;       /* Emerald green (buttons, success) */
+    --primary-hover: #059669;
+    --danger: #EF4444;        /* Red for delete/errors */
+    --warning: #F59E0B;       /* Yellow/Orange */
+    --border: #2D3748;
+    --radius: 8px;
+    --font-main: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* --- Reset & Base --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    line-height: 1.5;
+    display: none; /* Hidden by default until admin.js verifies login */
+    min-height: 100vh;
+}
+
+/* --- Layout --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 30px;
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+/* --- Dashboard Grid --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+}
+
+@media (max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Cards --- */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.card h2 {
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+}
+
+/* --- Tables (Orders) --- */
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background-color: rgba(0, 0, 0, 0.2);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tr:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* --- Badges (Payment & Shipping Status) --- */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.bg-green { background-color: rgba(16, 185, 129, 0.15); color: var(--primary); }
+.bg-red { background-color: rgba(239, 68, 68, 0.15); color: var(--danger); }
+.bg-yellow { background-color: rgba(245, 158, 11, 0.15); color: var(--warning); }
+.bg-gray { background-color: rgba(148, 163, 184, 0.15); color: var(--text-muted); }
+
+/* --- Forms --- */
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="url"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 14px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-main);
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border: none;
+    border-radius: var(--radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+    font-family: inherit;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #000;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+.btn-blue { background-color: #3B82F6; color: white; }
+.btn-blue:hover { background-color: #2563EB; }
+
+.btn-red { background-color: var(--danger); color: white; }
+.btn-red:hover { background-color: #DC2626; }
+
+/* --- Product List (Sidebar) --- */
+.product-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.product-item img {
+    border-radius: 4px;
+    object-fit: cover;
+    width: 48px;
+    height: 48px;
+    margin-right: 12px;
+}
+
+.product-item-info {
+    flex-grow: 1;
+}
+
+.product-item h4 {
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+}
+
+.product-item p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* --- Utility Classes --- */
+.text-center { text-align: center; }
+.text-red { color: var(--danger); }
+.mt-4 { margin-top: 16px; }

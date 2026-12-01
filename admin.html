@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhenora Admin | Dashboard</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B1310">
+  
+  <!-- Favicon (Optional, replace with your real favicon later) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥗</text></svg>">
+  
+  <!-- Admin CSS -->
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="logo" style="color: var(--primary); font-size: 1.5rem; font-weight: 800;">
+        Dhenora Admin
+      </div>
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <span style="color: var(--text-muted); font-size: 0.9rem;">Welcome, Admin</span>
+        <button onclick="window.__supabase.auth.signOut().then(() => window.location.href='/login.html')" class="btn btn-red btn-sm">
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD GRID -->
+    <div class="dashboard-grid">
+      
+      <!-- LEFT COLUMN: ORDERS MANAGEMENT -->
+      <div class="card">
+        <h2>📦 Recent Orders</h2>
+        <p style="font-size: 0.85rem; margin-bottom: 1rem;">
+          Payment verified via <strong>Cashfree</strong>. Fulfillment via <strong>Shadowfax</strong>.
+        </p>
+        
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Shipping</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body">
+              <!-- admin.js injects order rows here -->
+              <tr>
+                <td colspan="7" class="text-center loading">Loading orders...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: ADD PRODUCT & INVENTORY -->
+      <div>
+        <!-- ADD PRODUCT FORM -->
+        <div class="card">
+          <h2>➕ Add New Product</h2>
+          <form id="add-product-form">
+            <div class="form-group">
+              <label for="prod-name">Product Name</label>
+              <input type="text" id="prod-name" placeholder="e.g., Organic Honey" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="prod-price">Price (₹)</label>
+              <input type="number" id="prod-price" step="0.01" min="1" placeholder="e.g., 499.00" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="prod-stock">Stock Quantity</label>
+              <input type="number" id="prod-stock" min="1" placeholder="e.g., 50" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="prod-image">Image URL</label>
+              <input type="url" id="prod-image" placeholder="https://example.com/image.jpg">
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Add Product</button>
+          </form>
+        </div>
+
+        <!-- PRODUCT LIST -->
+        <div class="card">
+          <h2>🏷️ Current Inventory</h2>
+          <div id="products-list">
+            <!-- admin.js injects products here -->
+            <p class="text-center loading">Loading products...</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- SCRIPTS (Order matters! Load modules bottom) -->
+  <!-- ========================================== -->
+  <script type="module" src="/js/supabase-client.js"></script>
+  <script type="module" src="/js/api.js"></script>
+  <script type="module" src="/js/utils.js"></script>
+  
+  <!-- Admin Logic (This handles the auth gate and DOM injection) -->
+  <script type="module" src="/js/admin.js"></script>
+  
+</body>
+</html>
