@@ -466,10 +466,12 @@
             <button class="btn btn-primary" onclick="savePreferences()">Save Details</button>
           </div>
           <div class="settings-card">
-            <h3><i class="fas fa-code" style="color:var(--gold);"></i> Tracking Pixels</h3>
+            <h3><i class="fas fa-code" style="color:var(--gold);"></i> Tracking Pixels &amp; Google OAuth</h3>
             <div class="form-group" style="margin-top:12px;"><label>Meta (Facebook) Pixel ID</label><input id="prefMetaPixel" placeholder="e.g. 1234567890"></div>
             <div class="form-group"><label>Google Analytics (GA4) ID</label><input id="prefGA4" placeholder="e.g. G-XXXXXXXXXX"></div>
-            <button class="btn btn-primary" onclick="savePreferences()">Save Pixels</button>
+            <div class="form-group"><label>Google OAuth Client ID (for Google Sign-In)</label><input id="prefGoogleClientId" placeholder="xxxx.apps.googleusercontent.com"></div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--text);margin-bottom:14px;cursor:pointer;"><input type="checkbox" id="prefGoogleAutoPrompt" checked> <span>Enable Easy Google Account Auto-Prompt on Login</span></label>
+            <button class="btn btn-primary" onclick="savePreferences()">Save Settings</button>
           </div>
         </div>
       </section>
